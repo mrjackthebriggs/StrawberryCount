@@ -1,0 +1,31 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DOTNET_USE_POLLING_FILE_WATCHER=true
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=myappdb;Username=postgres;Password=yourpassword
+    
+    volumes:
+      - .:/app       
+      - /app/bin
+      - /app/obj
+    depends_on:
+        - db
+
+  db:
+    image: postgres:16
+    ports:
+    - "5432:5432" 
+    environment:
+      - POSTGRES_PASSWORD=yourpassword
+      - POSTGRES_DB=myappdb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

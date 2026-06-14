@@ -1,0 +1,7 @@
+/Migrations
+/obj
+Properties/launchSettings.json
+appsettings.json
+appsettings.Development.json
+docker-compose.prod.yml
+Dockerfile
