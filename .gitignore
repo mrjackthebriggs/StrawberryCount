@@ -5,3 +5,4 @@ appsettings.json
 appsettings.Development.json
 docker-compose.prod.yml
 Dockerfile
+/bin
